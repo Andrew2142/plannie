@@ -49,7 +49,7 @@ Same agent. Better setup. Less architectural jazz hands.
 Paste this into Codex:
 
 ```text
-$skill-installer install https://github.com/Andrew2142/plannie/tree/main/plannie
+Use $skill-installer to install Plannie from https://github.com/Andrew2142/plannie/tree/main/plannie, then validate that $plannie is available and tell me if I need to restart Codex.
 ```
 
 If Plannie does not appear immediately, restart Codex and try:
@@ -61,7 +61,7 @@ $plannie help me plan a feature
 For other AI coding agents, paste this one-line instruction:
 
 ```text
-Install Plannie from https://github.com/Andrew2142/plannie by running `npx --yes skills add https://github.com/Andrew2142/plannie.git -g -y`, verify it installed, and tell me if I need to restart the agent.
+Install Plannie from https://github.com/Andrew2142/plannie by running `npx --yes skills add https://github.com/Andrew2142/plannie.git -g -y`, then validate it with `npx --yes skills list -g`, and tell me if I need to restart the agent.
 ```
 
 Preview without installing:
@@ -130,29 +130,9 @@ plannie/
 
 The installable skill is the nested `plannie/` folder. The root files are for GitHub launch, installation, and maintenance.
 
-## Validate
-
-```bash
-bash -n install.sh
-npx skills add . -l
-```
-
-Optional PowerShell syntax check when `pwsh` is installed:
-
-```bash
-pwsh -NoProfile -Command '$null = [scriptblock]::Create((Get-Content -Raw install.ps1))'
-```
-
-If you have Codex's `skill-creator` system skill installed locally, you can also run its stricter validator:
-
-```bash
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" plannie
-```
-
 ## Publish Checklist
 
 - Create a GitHub repo named `plannie`.
-- Run the validation commands.
 - Commit and push.
 - Confirm `npx skills add Andrew2142/plannie -l` lists `plannie`.
 - Test the Codex `$skill-installer` line in a fresh agent session.
