@@ -1,0 +1,54 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Validate skill metadata
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          skill = pathlib.Path("plannie/SKILL.md")
+          text = skill.read_text(encoding="utf-8")
+          if not text.startswith("---\n"):
+              sys.exit("SKILL.md must start with YAML frontmatter")
+          end = text.find("\n---", 4)
+          if end == -1:
+              sys.exit("SKILL.md frontmatter is not closed")
+          frontmatter = text[4:end]
+          for field in ("name", "description"):
+              if not re.search(rf"^{field}:\s*.+", frontmatter, re.M):
+                  sys.exit(f"SKILL.md missing required field: {field}")
+          if not re.search(r"^name:\s*plannie\s*$", frontmatter, re.M):
+              sys.exit("SKILL.md name must be plannie")
+          print("Skill metadata OK")
+          PY
+
+      - name: Check shell installer syntax
+        run: bash -n install.sh
+
+      - name: Check PowerShell installer syntax
+        shell: pwsh
+        run: |
+          $null = [scriptblock]::Create((Get-Content -Raw install.ps1))
+
+      - name: Verify Skills CLI discovers Plannie
+        run: npx --yes skills add . -l
+
+      - name: Test local installer
+        run: |
+          tmpdir="$(mktemp -d)"
+          ./install.sh --dest "$tmpdir/skills" --force
+          test -f "$tmpdir/skills/plannie/SKILL.md"
+
