@@ -89,13 +89,7 @@ plannie/
 ```
 
 The installable skill is the nested `plannie/` folder. The root files are for GitHub launch, installation, and maintenance.
-
-## Publish Checklist
-
-- Create a GitHub repo named `plannie`.
-- Commit and push.
-- Confirm `npx skills add Andrew2142/plannie -l` lists `plannie`.
-- Test the Codex `$skill-installer` line in a fresh agent session.
+ 
 
 ## License
 
