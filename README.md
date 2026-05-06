@@ -70,27 +70,7 @@ Plannie will:
 6. record decisions in a temp ledger
 7. write the final handoff Markdown file
 8. self-review the handoff against the ledger
-
-## Planning Heat
-
-| Heat | Question Budget | Best For |
-|---|---:|---|
-| Low | fewer than 10 | Small features, narrow fixes, quick agent handoffs |
-| Medium | fewer than 20 | Normal product features and moderate refactors |
-| High | fewer than 30 | Cross-module work, migrations, risky architecture |
-| Extra | 40+ | Major system design, rewrites, multi-team decisions |
-
-## What You Get
-
-| Feature | What It Does |
-|---|---|
-| Repo-first grounding | Uses `rg`, README files, routes, services, schemas, and tests before asking design questions |
-| Heat selection | Lets the user choose how deep the planning conversation should go |
-| Design-first UI planning | Asks style/layout/copy decisions before implementation questions when HTML or frontend work is involved |
-| Decision ledger | Preserves raw answers and locked interpretations in `/tmp` |
-| Handoff template | Produces implementation-ready Markdown with architecture references, phases, tests, non-goals, and self-review |
-| Revision support | Records changed answers without deleting history |
-
+ 
 ## Repo Layout
 
 ```text
