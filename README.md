@@ -1,6 +1,14 @@
 # plannie
 
-Do you ever feel like you're getting lazy with your plans? Try Plannie — an open-source AI skill that helps you get more involved with the planning process, so your skills stay sharp while getting more detailed plans out of your AI agents.
+Do you ever feel like you're getting lazy with your plans?
+
+Try Plannie, an AI agent skill that keeps you more involved in the planning process, so your planning skills stay sharp while you get more detailed plans out of your AI agents.
+
+Plannie helps make the outcome of your plans more detailed and more aligned to what you actually need.
+
+It does this by giving you a more tailored Q&A for your plan, with structure and repeated checking at each step, so the final outcome stays accurate to your answers. The goal is to get a plan detailed enough that execution can be one-shotted, without needing repeated chats to explain what you wanted.
+
+I find this works better than using the built-in planner because it helps me get a stronger outcome from my plans, so I can spend less time prompting and more time moving toward my goals.
 
 decision-led planning for agents
 
