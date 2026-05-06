@@ -36,64 +36,29 @@ Same agent. Better setup. Less architectural jazz hands.
 
 ## Install
 
-### Recommended: Skills CLI
-
-```bash
-npx skills add Andrew2142/plannie -a codex -g
-```
-
-For all detected agents:
-
-```bash
-npx skills add Andrew2142/plannie --all
-```
-
-Preview available skills without installing:
-
-```bash
-npx skills add Andrew2142/plannie -l
-```
-
-### One-Line Codex Install
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Andrew2142/plannie/main/install.sh | bash
-```
-
-Windows PowerShell:
-
-```powershell
-irm https://raw.githubusercontent.com/Andrew2142/plannie/main/install.ps1 | iex
-```
-
-### Local Install From This Checkout
-
-```bash
-./install.sh
-```
-
-Windows PowerShell:
-
-```powershell
-.\install.ps1
-```
-
-The installer copies the `plannie/` skill folder into:
+Paste this into Codex:
 
 ```text
-${CODEX_HOME:-$HOME/.codex}/skills/plannie
+$skill-installer install https://github.com/Andrew2142/plannie/tree/main/plannie
 ```
 
-Re-run safely with `--force` if you want to replace an existing install.
+If Plannie does not appear immediately, restart Codex and try:
 
-### Manual Install
+```text
+$plannie help me plan a feature
+```
+
+For other AI coding agents, paste this one-line instruction:
+
+```text
+Install Plannie for me by running `npx --yes skills add Andrew2142/plannie -g -y`, verify it installed, and tell me if I need to restart the agent.
+```
+
+Preview without installing:
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R plannie "${CODEX_HOME:-$HOME/.codex}/skills/plannie"
+npx --yes skills add Andrew2142/plannie -l
 ```
-
-Restart Codex after installing so the skill metadata is discovered.
 
 ## Usage
 
@@ -180,7 +145,7 @@ python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_
 - Run the validation commands.
 - Commit and push.
 - Confirm `npx skills add Andrew2142/plannie -l` lists `plannie`.
-- Test install from the raw GitHub URL in a clean shell.
+- Test the Codex `$skill-installer` line in a fresh agent session.
 
 ## License
 
