@@ -51,7 +51,7 @@ $plannie help me plan a feature
 For other AI coding agents, paste this one-line instruction:
 
 ```text
-Install Plannie for me by running `npx --yes skills add Andrew2142/plannie -g -y`, verify it installed, and tell me if I need to restart the agent.
+Install Plannie from https://github.com/Andrew2142/plannie by running `npx --yes skills add https://github.com/Andrew2142/plannie.git -g -y`, verify it installed, and tell me if I need to restart the agent.
 ```
 
 Preview without installing:
