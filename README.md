@@ -1,5 +1,7 @@
 # plannie
 
+Do you ever feel like you're getting lazy with your plans? Try Plannie — an open-source AI skill that helps you get more involved with the planning process, so your skills stay sharp while getting more detailed plans out of your AI agents.
+
 decision-led planning for agents
 
 Turn fuzzy feature ideas into implementation-ready handoff plans through guided Q&A, repo inspection, explicit decisions, and a final self-reviewed Markdown spec.
